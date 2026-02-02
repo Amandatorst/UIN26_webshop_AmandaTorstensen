@@ -44,16 +44,45 @@ function App() {
   }
 
   function ProductCard({p}){
+    const handleClick = ()=>{
+      console.log("Legg i handlekurv")
+    }
+
     return (
-            <article class="product-card">
+            <article className="product-card">
                 <img src={`website_images/PROD_${p.imagefile}`} alt={p.title}/>
                 <a href="#">{p.category}</a>
                 <h3>{p.title}</h3>
                 <p>Kr. {p.price},-</p>
-                <button onClick="addToCart(${p.prodid})">Legg til i handlevogn</button>
+                <button onClick={handleClick}>Legg til i handlevogn</button>
             </article>
     )
   }
+
+
+function Cart(){
+    return(
+      <section id="cart" className="hidden">
+            <table id="cart-items">
+                <tr>
+                    <td>Ingen varer i handlevognen enda</td>
+                </tr>
+            </table>
+            <p>Total pris: <span id="total-price">0</span> NOK</p>
+      </section>
+    )
+  }
+
+function CartItem(){
+    return (
+            <tr>
+                <td className="title">${product.title}</td>
+                <td className="price">${product.price}</td>
+                <td className="quantity">${ci.quantity}</td>
+                <td className="delete"><button onClick="deleteFromCart(${product.prodid})">X</button></td>
+            </tr>
+    )
+}
 
   return (
     <div id="container">
@@ -64,7 +93,7 @@ function App() {
       <Products products={products}/>
       
     </main>
-   
+    <Cart />
     </div>
   )
 }
